@@ -1,0 +1,30 @@
+[
+  {
+    "module_source": "qtbase",
+    "version": "6.12.0",
+    "components": 78,
+    "licence_documents": 80,
+    "file": "qt/qtbase.txt"
+  },
+  {
+    "module_source": "qtmultimedia",
+    "version": "6.12.0",
+    "components": 7,
+    "licence_documents": 14,
+    "file": "qt/qtmultimedia.txt"
+  },
+  {
+    "module_source": "qtsvg",
+    "version": "6.12.0",
+    "components": 0,
+    "licence_documents": 7,
+    "file": "qt/qtsvg.txt"
+  },
+  {
+    "module_source": "qtimageformats",
+    "version": "6.12.0",
+    "components": 2,
+    "licence_documents": 9,
+    "file": "qt/qtimageformats.txt"
+  }
+]

@@ -1,0 +1,4605 @@
+{
+  "format_version": 1,
+  "patch_version": "1.29.0",
+  "baseline": {
+    "repository": "MeridianOXC/OpenXcom",
+    "branch": "oxce-plus",
+    "revision": "441cae1b071d249d40a223858cb6bd07fd5d791b",
+    "date": "2026-09-19T09:57:20Z",
+    "message": "OXCE 8.7.1",
+    "authority": "Stock OXCE only; Brutal AI excluded"
+  },
+  "sections": {
+    "units": {
+      "refNode": {
+        "kind": "structural",
+        "reason": "Inheritance reference, not a defaulted value.",
+        "source": "Unit.cpp:65",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "civilianRecoveryType": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "Unit.cpp:70",
+        "member": "_civilianRecoveryTypeName",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "spawnedPersonName": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "Unit.cpp:71",
+        "member": "_spawnedPersonName",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "liveAlien": {
+        "kind": "conditional",
+        "reason": "Resolved by audited field-specific loader/afterLoad fallback; otherwise explicitly context-dependent.",
+        "source": "Unit.cpp:72",
+        "member": "_liveAlienName",
+        "cpp_type": "std::string",
+        "initializer": "Mod::STR_NULL"
+      },
+      "spawnedSoldier": {
+        "kind": "fixed",
+        "reason": "Empty spawned-soldier template until explicitly supplied.",
+        "source": "Unit.cpp:73",
+        "member": "_spawnedSoldier",
+        "cpp_type": "YAML::YamlString",
+        "initializer": "",
+        "value": {}
+      },
+      "race": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "Unit.cpp:77",
+        "member": "_race",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "showFullNameInAlienInventory": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Unit.cpp:78",
+        "member": "_showFullNameInAlienInventory",
+        "cpp_type": "int",
+        "initializer": "-1",
+        "value": -1
+      },
+      "rank": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "Unit.cpp:80",
+        "member": "_rank",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "stats": {
+        "kind": "fixed",
+        "reason": "UnitStats constructor components default to zero; per-load nonzero merge.",
+        "source": "Unit.cpp:81",
+        "member": "_stats",
+        "cpp_type": "UnitStats",
+        "initializer": "",
+        "value": {
+          "tu": 0,
+          "stamina": 0,
+          "health": 0,
+          "bravery": 0,
+          "reactions": 0,
+          "firing": 0,
+          "throwing": 0,
+          "strength": 0,
+          "psiStrength": 0,
+          "psiSkill": 0,
+          "melee": 0,
+          "mana": 0
+        }
+      },
+      "armor": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "Unit.cpp:82",
+        "member": "_armorName",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "standHeight": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Unit.cpp:83",
+        "member": "_standHeight",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "kneelHeight": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Unit.cpp:84",
+        "member": "_kneelHeight",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "floatHeight": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Unit.cpp:85",
+        "member": "_floatHeight",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "value": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Unit.cpp:90",
+        "member": "_valueKilled",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "valueCaptured": {
+        "kind": "conditional",
+        "reason": "Resolved by audited field-specific loader/afterLoad fallback; otherwise explicitly context-dependent.",
+        "source": "Unit.cpp:91",
+        "member": "_valueCaptured",
+        "cpp_type": "int",
+        "initializer": "-999"
+      },
+      "valueCapturedResearched": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Unit.cpp:92",
+        "member": "_valueCapturedResearched",
+        "cpp_type": "int",
+        "initializer": "10",
+        "value": 10
+      },
+      "valueCivilian": {
+        "kind": "conditional",
+        "reason": "Resolved by audited field-specific loader/afterLoad fallback; otherwise explicitly context-dependent.",
+        "source": "Unit.cpp:93",
+        "member": "_valueCivilian",
+        "cpp_type": "int",
+        "initializer": "-999"
+      },
+      "valueCivilianKilledByXcom": {
+        "kind": "conditional",
+        "reason": "Resolved by audited field-specific loader/afterLoad fallback; otherwise explicitly context-dependent.",
+        "source": "Unit.cpp:94",
+        "member": "_valueCivilianKilledByXcom",
+        "cpp_type": "int",
+        "initializer": "-999"
+      },
+      "valueVIP": {
+        "kind": "conditional",
+        "reason": "Resolved by audited field-specific loader/afterLoad fallback; otherwise explicitly context-dependent.",
+        "source": "Unit.cpp:95",
+        "member": "_valueVIP",
+        "cpp_type": "int",
+        "initializer": "-999"
+      },
+      "moraleLossWhenKilled": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Unit.cpp:96",
+        "member": "_moraleLossWhenKilled",
+        "cpp_type": "int",
+        "initializer": "100",
+        "value": 100
+      },
+      "intelligence": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Unit.cpp:97",
+        "member": "_intelligence",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "aggression": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Unit.cpp:98",
+        "member": "_aggression",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "spotter": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Unit.cpp:99",
+        "member": "_spotter",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "sniper": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Unit.cpp:100",
+        "member": "_sniper",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "energyRecovery": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Unit.cpp:101",
+        "member": "_energyRecovery",
+        "cpp_type": "int",
+        "initializer": "30",
+        "value": 30
+      },
+      "specab": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Unit.cpp:102",
+        "member": "_specab",
+        "cpp_type": "SpecialAbility",
+        "initializer": "SPECAB_NONE",
+        "value": 0
+      },
+      "spawnUnit": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "Unit.cpp:103",
+        "member": "_spawnUnitName",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "livingWeapon": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Unit.cpp:104",
+        "member": "_livingWeapon",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "canSurrender": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Unit.cpp:105",
+        "member": "_canSurrender",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "autoSurrender": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Unit.cpp:106",
+        "member": "_autoSurrender",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "isLeeroyJenkins": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Unit.cpp:107",
+        "member": "_isLeeroyJenkins",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "waitIfOutsideWeaponRange": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Unit.cpp:108",
+        "member": "_waitIfOutsideWeaponRange",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "pickUpWeaponsMoreActively": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Unit.cpp:109",
+        "member": "_pickUpWeaponsMoreActively",
+        "cpp_type": "int",
+        "initializer": "-1",
+        "value": -1
+      },
+      "avoidsFire": {
+        "kind": "conditional",
+        "reason": "Resolved by audited field-specific loader/afterLoad fallback; otherwise explicitly context-dependent.",
+        "source": "Unit.cpp:110",
+        "member": "_avoidsFire",
+        "cpp_type": "Sint8",
+        "initializer": "defBoolNullable"
+      },
+      "meleeWeapon": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "Unit.cpp:111",
+        "member": "_meleeWeapon",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "psiWeapon": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Unit.cpp:112",
+        "member": "_psiWeapon",
+        "cpp_type": "std::string",
+        "initializer": "\"ALIEN_PSI_WEAPON\"",
+        "value": "ALIEN_PSI_WEAPON"
+      },
+      "capturable": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Unit.cpp:113",
+        "member": "_capturable",
+        "cpp_type": "bool",
+        "initializer": "true",
+        "value": true
+      },
+      "vip": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Unit.cpp:114",
+        "member": "_vip",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "cosmetic": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Unit.cpp:115",
+        "member": "_cosmetic",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "ignoredByAI": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Unit.cpp:116",
+        "member": "_ignoredByAI",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "canPanic": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Unit.cpp:117",
+        "member": "_canPanic",
+        "cpp_type": "bool",
+        "initializer": "true",
+        "value": true
+      },
+      "canBeMindControlled": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Unit.cpp:118",
+        "member": "_canBeMindControlled",
+        "cpp_type": "bool",
+        "initializer": "true",
+        "value": true
+      },
+      "berserkChance": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Unit.cpp:119",
+        "member": "_berserkChance",
+        "cpp_type": "int",
+        "initializer": "-1",
+        "value": -1
+      },
+      "builtInWeaponSets": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "Unit.cpp:120",
+        "member": "_builtInWeaponsNames",
+        "cpp_type": "std::vector<std::vector<std::string> >",
+        "initializer": "",
+        "value": []
+      },
+      "builtInWeapons": {
+        "kind": "fixed",
+        "reason": "Empty default-constructed collection; loader only populates from present keys.",
+        "source": "Unit.cpp:121",
+        "member": "",
+        "cpp_type": "",
+        "initializer": "",
+        "value": []
+      },
+      "weightedBuiltInWeaponSets": {
+        "kind": "fixed",
+        "reason": "Empty default-constructed collection; loader only populates from present keys.",
+        "source": "Unit.cpp:125",
+        "member": "",
+        "cpp_type": "",
+        "initializer": "",
+        "value": []
+      },
+      "deathSound": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "Unit.cpp:132",
+        "member": "_deathSound",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "panicSound": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "Unit.cpp:133",
+        "member": "_panicSound",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "berserkSound": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "Unit.cpp:134",
+        "member": "_berserkSound",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "aggroSound": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "Unit.cpp:135",
+        "member": "_aggroSound",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "selectUnitSound": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "Unit.cpp:137",
+        "member": "_selectUnitSound",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "startMovingSound": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "Unit.cpp:138",
+        "member": "_startMovingSound",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "selectWeaponSound": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "Unit.cpp:139",
+        "member": "_selectWeaponSound",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "annoyedSound": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "Unit.cpp:140",
+        "member": "_annoyedSound",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "voiceSets": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "Unit.cpp:142",
+        "member": "_voiceSetNames",
+        "cpp_type": "std::vector<std::string>",
+        "initializer": "",
+        "value": []
+      },
+      "moveSound": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Unit.cpp:144",
+        "member": "_moveSound",
+        "cpp_type": "int",
+        "initializer": "-1",
+        "value": -1
+      },
+      "type": {
+        "kind": "required",
+        "reason": "Definition identity supplied at construction.",
+        "source": "Unit.cpp:constructor"
+      }
+    },
+    "armors": {
+      "refNode": {
+        "kind": "structural",
+        "reason": "Inheritance reference, not a defaulted value.",
+        "source": "Armor.cpp:81",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "ufopediaType": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "Armor.cpp:86",
+        "member": "_ufopediaType",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "spriteSheet": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "Armor.cpp:87",
+        "member": "_spriteSheet",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "spriteInv": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "Armor.cpp:88",
+        "member": "_spriteInv",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "allowInv": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:89",
+        "member": "_hasInventory",
+        "cpp_type": "bool",
+        "initializer": "true",
+        "value": true
+      },
+      "corpseItem": {
+        "kind": "conditional",
+        "reason": "Legacy alias or linked source depends on corpseBattle/corpseItem/loftempsSet.",
+        "source": "Armor.cpp:90",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "corpseBattle": {
+        "kind": "conditional",
+        "reason": "Legacy alias or linked source depends on corpseBattle/corpseItem/loftempsSet.",
+        "source": "Armor.cpp:96",
+        "member": "_corpseBattleNames",
+        "cpp_type": "std::vector<std::string>",
+        "initializer": ""
+      },
+      "builtInWeapons": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "Armor.cpp:101",
+        "member": "_builtInWeaponsNames",
+        "cpp_type": "std::vector<std::string>",
+        "initializer": "",
+        "value": []
+      },
+      "corpseGeo": {
+        "kind": "conditional",
+        "reason": "Legacy alias or linked source depends on corpseBattle/corpseItem/loftempsSet.",
+        "source": "Armor.cpp:102",
+        "member": "_corpseGeoName",
+        "cpp_type": "std::string",
+        "initializer": ""
+      },
+      "storeItem": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "Armor.cpp:103",
+        "member": "_storeItemName",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "selfDestructItem": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "Armor.cpp:104",
+        "member": "_selfDestructItemName",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "specialWeapon": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "Armor.cpp:105",
+        "member": "_specWeaponName",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "requires": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "Armor.cpp:106",
+        "member": "_requiresName",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "requiresAward": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "Armor.cpp:107",
+        "member": "_requiresAwardName",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "requiresBonus": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "Armor.cpp:108",
+        "member": "_requiresBonusName",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "layersDefaultPrefix": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "Armor.cpp:110",
+        "member": "_layersDefaultPrefix",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "layersSpecificPrefix": {
+        "kind": "fixed",
+        "reason": "Default-constructed map.",
+        "source": "Armor.cpp:111",
+        "member": "_layersSpecificPrefix",
+        "cpp_type": "std::map<int, std::string>",
+        "initializer": "",
+        "value": {}
+      },
+      "layersDefinition": {
+        "kind": "fixed",
+        "reason": "Default-constructed map.",
+        "source": "Armor.cpp:112",
+        "member": "_layersDefinition",
+        "cpp_type": "std::map<std::string, std::vector<std::string> >",
+        "initializer": "",
+        "value": {}
+      },
+      "frontArmor": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:114",
+        "member": "_frontArmor",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "sideArmor": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:115",
+        "member": "_sideArmor",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "leftArmorDiff": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:116",
+        "member": "_leftArmorDiff",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "rearArmor": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:117",
+        "member": "_rearArmor",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "underArmor": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:118",
+        "member": "_underArmor",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "drawingRoutine": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:119",
+        "member": "_drawingRoutine",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "drawBubbles": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:120",
+        "member": "_drawBubbles",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "movementType": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:121",
+        "member": "_movementType",
+        "cpp_type": "MovementType",
+        "initializer": "MT_WALK",
+        "value": 0
+      },
+      "specab": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:122",
+        "member": "_specab",
+        "cpp_type": "SpecialAbility",
+        "initializer": "SPECAB_NONE",
+        "value": 0
+      },
+      "ai": {
+        "kind": "conditional",
+        "reason": "Nullable target-weight settings depend on battle actors and faction context.",
+        "source": "Armor.cpp:124",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "turnBeforeFirstStep": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:132",
+        "member": "_turnBeforeFirstStep",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "turnCost": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:133",
+        "member": "_turnCost",
+        "cpp_type": "int",
+        "initializer": "1",
+        "value": 1
+      },
+      "moveCost": {
+        "kind": "fixed",
+        "reason": "ArmorMoveCost member initializers in Armor.h; individual child pairs overlay.",
+        "source": "Armor.cpp:134",
+        "member": "",
+        "cpp_type": "",
+        "initializer": "",
+        "value": {
+          "basePercent": [
+            100,
+            100
+          ],
+          "baseFlyPercent": [
+            100,
+            100
+          ],
+          "baseClimbPercent": [
+            100,
+            100
+          ],
+          "baseNormalPercent": [
+            100,
+            100
+          ],
+          "walkPercent": [
+            100,
+            50
+          ],
+          "runPercent": [
+            75,
+            75
+          ],
+          "strafePercent": [
+            100,
+            50
+          ],
+          "sneakPercent": [
+            100,
+            50
+          ],
+          "flyWalkPercent": [
+            100,
+            50
+          ],
+          "flyRunPercent": [
+            75,
+            75
+          ],
+          "flyStrafePercent": [
+            100,
+            50
+          ],
+          "flyUpPercent": [
+            100,
+            0
+          ],
+          "flyDownPercent": [
+            100,
+            0
+          ],
+          "climbUpPercent": [
+            100,
+            50
+          ],
+          "climbDownPercent": [
+            100,
+            50
+          ],
+          "gravLiftPercent": [
+            100,
+            0
+          ]
+        }
+      },
+      "moveSound": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:159",
+        "member": "_moveSound",
+        "cpp_type": "int",
+        "initializer": "-1",
+        "value": -1
+      },
+      "deathMale": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "Armor.cpp:160",
+        "member": "_deathSoundMale",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "deathFemale": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "Armor.cpp:161",
+        "member": "_deathSoundFemale",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "selectUnitMale": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "Armor.cpp:163",
+        "member": "_selectUnitSoundMale",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "selectUnitFemale": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "Armor.cpp:164",
+        "member": "_selectUnitSoundFemale",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "startMovingMale": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "Armor.cpp:165",
+        "member": "_startMovingSoundMale",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "startMovingFemale": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "Armor.cpp:166",
+        "member": "_startMovingSoundFemale",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "selectWeaponMale": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "Armor.cpp:167",
+        "member": "_selectWeaponSoundMale",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "selectWeaponFemale": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "Armor.cpp:168",
+        "member": "_selectWeaponSoundFemale",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "annoyedMale": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "Armor.cpp:169",
+        "member": "_annoyedSoundMale",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "annoyedFemale": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "Armor.cpp:170",
+        "member": "_annoyedSoundFemale",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "voiceSets": {
+        "kind": "fixed",
+        "reason": "Default-constructed map.",
+        "source": "Armor.cpp:172",
+        "member": "_voiceSetNames",
+        "cpp_type": "std::map<std::string, std::vector<std::string> >",
+        "initializer": "",
+        "value": {}
+      },
+      "weight": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:174",
+        "member": "_weight",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "visibilityAtDark": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:175",
+        "member": "_visibilityAtDark",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "visibilityAtDay": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:176",
+        "member": "_visibilityAtDay",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "personalLight": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:177",
+        "member": "_personalLightFriend",
+        "cpp_type": "int",
+        "initializer": "15",
+        "value": 15
+      },
+      "personalLightHostile": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:178",
+        "member": "_personalLightHostile",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "personalLightNeutral": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:179",
+        "member": "_personalLightNeutral",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "camouflageAtDay": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:180",
+        "member": "_camouflageAtDay",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "camouflageAtDark": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:181",
+        "member": "_camouflageAtDark",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "antiCamouflageAtDay": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:182",
+        "member": "_antiCamouflageAtDay",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "antiCamouflageAtDark": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:183",
+        "member": "_antiCamouflageAtDark",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "heatVision": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:184",
+        "member": "_visibilityThroughSmoke",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "visibilityThroughFire": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:185",
+        "member": "_visibilityThroughFire",
+        "cpp_type": "int",
+        "initializer": "100",
+        "value": 100
+      },
+      "psiVision": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:186",
+        "member": "_psiVision",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "psiCamouflage": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:187",
+        "member": "_psiCamouflage",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "alwaysVisible": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:188",
+        "member": "_isAlwaysVisible",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "stats": {
+        "kind": "fixed",
+        "reason": "UnitStats constructor components default to zero; per-load nonzero merge.",
+        "source": "Armor.cpp:190",
+        "member": "_stats",
+        "cpp_type": "UnitStats",
+        "initializer": "",
+        "value": {
+          "tu": 0,
+          "stamina": 0,
+          "health": 0,
+          "bravery": 0,
+          "reactions": 0,
+          "firing": 0,
+          "throwing": 0,
+          "strength": 0,
+          "psiStrength": 0,
+          "psiSkill": 0,
+          "melee": 0,
+          "mana": 0
+        }
+      },
+      "damageModifier": {
+        "kind": "fixed",
+        "reason": "Constructor initializes all DAMAGE_TYPES entries to 1.0; partial list overlays retain remaining values.",
+        "source": "Armor.cpp:191",
+        "member": "",
+        "cpp_type": "",
+        "initializer": "",
+        "value": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "loftempsSet": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "Armor.cpp:199",
+        "member": "_loftempsSet",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "loftemps": {
+        "kind": "conditional",
+        "reason": "Legacy alias or linked source depends on corpseBattle/corpseItem/loftempsSet.",
+        "source": "Armor.cpp:200",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "deathFrames": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:202",
+        "member": "_deathFrames",
+        "cpp_type": "int",
+        "initializer": "3",
+        "value": 3
+      },
+      "constantAnimation": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:203",
+        "member": "_constantAnimation",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "forcedTorso": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:204",
+        "member": "_forcedTorso",
+        "cpp_type": "ForcedTorso",
+        "initializer": "TORSO_USE_GENDER",
+        "value": 0
+      },
+      "size": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:205",
+        "member": "_size",
+        "cpp_type": "int",
+        "initializer": "1",
+        "value": 1
+      },
+      "fearImmune": {
+        "kind": "conditional",
+        "reason": "Nullable armor capability: size, drawing routine, mod/actor state and explicit overrides govern effective behavior.",
+        "source": "Armor.cpp:217",
+        "member": "_fearImmune",
+        "cpp_type": "Sint8",
+        "initializer": "defBoolNullable"
+      },
+      "bleedImmune": {
+        "kind": "conditional",
+        "reason": "Nullable armor capability: size, drawing routine, mod/actor state and explicit overrides govern effective behavior.",
+        "source": "Armor.cpp:218",
+        "member": "_bleedImmune",
+        "cpp_type": "Sint8",
+        "initializer": "defBoolNullable"
+      },
+      "painImmune": {
+        "kind": "conditional",
+        "reason": "Nullable armor capability: size, drawing routine, mod/actor state and explicit overrides govern effective behavior.",
+        "source": "Armor.cpp:219",
+        "member": "_painImmune",
+        "cpp_type": "Sint8",
+        "initializer": "defBoolNullable"
+      },
+      "zombiImmune": {
+        "kind": "conditional",
+        "reason": "Nullable armor capability: size, drawing routine, mod/actor state and explicit overrides govern effective behavior.",
+        "source": "Armor.cpp:222",
+        "member": "_zombiImmune",
+        "cpp_type": "Sint8",
+        "initializer": "defBoolNullable"
+      },
+      "ignoresMeleeThreat": {
+        "kind": "conditional",
+        "reason": "Nullable armor capability: size, drawing routine, mod/actor state and explicit overrides govern effective behavior.",
+        "source": "Armor.cpp:224",
+        "member": "_ignoresMeleeThreat",
+        "cpp_type": "Sint8",
+        "initializer": "defBoolNullable"
+      },
+      "createsMeleeThreat": {
+        "kind": "conditional",
+        "reason": "Nullable armor capability: size, drawing routine, mod/actor state and explicit overrides govern effective behavior.",
+        "source": "Armor.cpp:225",
+        "member": "_createsMeleeThreat",
+        "cpp_type": "Sint8",
+        "initializer": "defBoolNullable"
+      },
+      "overKill": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:227",
+        "member": "_overKill",
+        "cpp_type": "float",
+        "initializer": "0.5f",
+        "value": 0.5
+      },
+      "meleeDodgeBackPenalty": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:228",
+        "member": "_meleeDodgeBackPenalty",
+        "cpp_type": "float",
+        "initializer": "0",
+        "value": 0
+      },
+      "recovery": {
+        "kind": "conditional",
+        "reason": "Stat-bonus rules/scripts depend on current actor statistics; no battle simulation.",
+        "source": "Armor.cpp:233",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "spriteFaceGroup": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:240",
+        "member": "_faceColorGroup",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "spriteHairGroup": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:241",
+        "member": "_hairColorGroup",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "spriteRankGroup": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:242",
+        "member": "_rankColorGroup",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "spriteUtileGroup": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:243",
+        "member": "_utileColorGroup",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "spriteFaceColor": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "Armor.cpp:244",
+        "member": "_faceColor",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "spriteHairColor": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "Armor.cpp:245",
+        "member": "_hairColor",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "spriteRankColor": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "Armor.cpp:246",
+        "member": "_rankColor",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "spriteUtileColor": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "Armor.cpp:247",
+        "member": "_utileColor",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "units": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "Armor.cpp:251",
+        "member": "_unitsNames",
+        "cpp_type": "std::vector<std::string>",
+        "initializer": "",
+        "value": []
+      },
+      "ranks": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "Armor.cpp:252",
+        "member": "_ranks",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "customArmorPreviewIndex": {
+        "kind": "fixed",
+        "reason": "Constructor push_back(Mod::NO_SURFACE).",
+        "source": "Armor.cpp:254",
+        "member": "_customArmorPreviewIndex",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": [
+          -1
+        ]
+      },
+      "allowsRunning": {
+        "kind": "conditional",
+        "reason": "Nullable armor capability: size, drawing routine, mod/actor state and explicit overrides govern effective behavior.",
+        "source": "Armor.cpp:255",
+        "member": "_allowsRunning",
+        "cpp_type": "Sint8",
+        "initializer": "defBoolNullable"
+      },
+      "allowsStrafing": {
+        "kind": "conditional",
+        "reason": "Nullable armor capability: size, drawing routine, mod/actor state and explicit overrides govern effective behavior.",
+        "source": "Armor.cpp:256",
+        "member": "_allowsStrafing",
+        "cpp_type": "Sint8",
+        "initializer": "defBoolNullable"
+      },
+      "allowsSneaking": {
+        "kind": "conditional",
+        "reason": "Nullable armor capability: size, drawing routine, mod/actor state and explicit overrides govern effective behavior.",
+        "source": "Armor.cpp:257",
+        "member": "_allowsSneaking",
+        "cpp_type": "Sint8",
+        "initializer": "defBoolNullable"
+      },
+      "allowsKneeling": {
+        "kind": "conditional",
+        "reason": "Nullable armor capability: size, drawing routine, mod/actor state and explicit overrides govern effective behavior.",
+        "source": "Armor.cpp:258",
+        "member": "_allowsKneeling",
+        "cpp_type": "Sint8",
+        "initializer": "defBoolNullable"
+      },
+      "allowsMoving": {
+        "kind": "conditional",
+        "reason": "Nullable armor capability: size, drawing routine, mod/actor state and explicit overrides govern effective behavior.",
+        "source": "Armor.cpp:259",
+        "member": "_allowsMoving",
+        "cpp_type": "Sint8",
+        "initializer": "1"
+      },
+      "isPilotArmor": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:260",
+        "member": "_isPilotArmor",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "allowTwoMainWeapons": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:261",
+        "member": "_allowTwoMainWeapons",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "instantWoundRecovery": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:262",
+        "member": "_instantWoundRecovery",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "standHeight": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:263",
+        "member": "_standHeight",
+        "cpp_type": "int",
+        "initializer": "-1",
+        "value": -1
+      },
+      "kneelHeight": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:264",
+        "member": "_kneelHeight",
+        "cpp_type": "int",
+        "initializer": "-1",
+        "value": -1
+      },
+      "floatHeight": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:265",
+        "member": "_floatHeight",
+        "cpp_type": "int",
+        "initializer": "-1",
+        "value": -1
+      },
+      "meleeOriginVoxelVerticalOffset": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:266",
+        "member": "_meleeOriginVoxelVerticalOffset",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "group": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "Armor.cpp:267",
+        "member": "_group",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "listOrder": {
+        "kind": "conditional",
+        "reason": "Effective source enumeration/list ordering supplied by the mod loader.",
+        "source": "Armor.cpp:268",
+        "member": "_listOrder",
+        "cpp_type": "int",
+        "initializer": "listOrder"
+      },
+      "type": {
+        "kind": "required",
+        "reason": "Definition identity supplied at construction.",
+        "source": "Armor.cpp:constructor"
+      },
+      "psiDefence": {
+        "source": "Armor.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "RuleStatBonus formula or script; actor-dependent rather than a fixed scalar."
+      },
+      "meleeDodge": {
+        "source": "Armor.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "RuleStatBonus formula or script; actor-dependent rather than a fixed scalar."
+      },
+      "scripts": {
+        "source": "Armor.cpp:load/afterLoad",
+        "kind": "unresolved",
+        "reason": "Script/tag registry or script execution context; no synthesized runtime result."
+      },
+      "tags": {
+        "source": "Armor.cpp:load/afterLoad",
+        "kind": "unresolved",
+        "reason": "Script/tag registry or script execution context; no synthesized runtime result."
+      }
+    },
+    "items": {
+      "refNode": {
+        "kind": "structural",
+        "reason": "Inheritance reference, not a defaulted value.",
+        "source": "RuleItem.cpp:315",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "ufopediaType": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "RuleItem.cpp:320",
+        "member": "_ufopediaType",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "name": {
+        "kind": "conditional",
+        "reason": "Resolved by audited field-specific loader/afterLoad fallback; otherwise explicitly context-dependent.",
+        "source": "RuleItem.cpp:321",
+        "member": "_name",
+        "cpp_type": "std::string",
+        "initializer": "type"
+      },
+      "nameAsAmmo": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "RuleItem.cpp:322",
+        "member": "_nameAsAmmo",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "requiresBuyCountry": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "RuleItem.cpp:325",
+        "member": "_requiresBuyCountry",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "requires": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleItem.cpp:326",
+        "member": "_requiresName",
+        "cpp_type": "std::vector<std::string>",
+        "initializer": "",
+        "value": []
+      },
+      "requiresBuy": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleItem.cpp:327",
+        "member": "_requiresBuyName",
+        "cpp_type": "std::vector<std::string>",
+        "initializer": "",
+        "value": []
+      },
+      "requiresBuyBaseFunc": {
+        "kind": "fixed",
+        "reason": "Empty default-constructed collection; loader only populates from present keys.",
+        "source": "RuleItem.cpp:328",
+        "member": "_requiresBuyBaseFunc",
+        "cpp_type": "RuleBaseFacilityFunctions",
+        "initializer": "",
+        "value": []
+      },
+      "recoveryDividers": {
+        "kind": "fixed",
+        "reason": "Default-constructed map.",
+        "source": "RuleItem.cpp:331",
+        "member": "_recoveryDividers",
+        "cpp_type": "std::map<std::string, int>",
+        "initializer": "",
+        "value": {}
+      },
+      "recoveryTransformations": {
+        "kind": "fixed",
+        "reason": "Default-constructed map.",
+        "source": "RuleItem.cpp:332",
+        "member": "_recoveryTransformationsName",
+        "cpp_type": "std::map<std::string, std::vector<int> >",
+        "initializer": "",
+        "value": {}
+      },
+      "categories": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleItem.cpp:333",
+        "member": "_categories",
+        "cpp_type": "std::vector<std::string>",
+        "initializer": "",
+        "value": []
+      },
+      "vehicleFixedAmmoSlot": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:335",
+        "member": "_vehicleFixedAmmoSlot",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "size": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:336",
+        "member": "_size",
+        "cpp_type": "double",
+        "initializer": "0.0",
+        "value": 0.0
+      },
+      "monthlyBuyLimit": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:337",
+        "member": "_monthlyBuyLimit",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "monthlyBuyLimitMessage": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "RuleItem.cpp:338",
+        "member": "_monthlyBuyLimitMessage",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "costBuy": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:339",
+        "member": "_costBuy",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "costSell": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:340",
+        "member": "_costSell",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "transferTime": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:341",
+        "member": "_transferTime",
+        "cpp_type": "int",
+        "initializer": "24",
+        "value": 24
+      },
+      "weight": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:342",
+        "member": "_weight",
+        "cpp_type": "int",
+        "initializer": "3",
+        "value": 3
+      },
+      "throwRange": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:343",
+        "member": "_throwRange",
+        "cpp_type": "int",
+        "initializer": "200",
+        "value": 200
+      },
+      "underwaterThrowRange": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:344",
+        "member": "_underwaterThrowRange",
+        "cpp_type": "int",
+        "initializer": "200",
+        "value": 200
+      },
+      "throwDropoffRange": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:345",
+        "member": "_throwDropoffRange",
+        "cpp_type": "int",
+        "initializer": "99",
+        "value": 99
+      },
+      "underwaterThrowDropoffRange": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:346",
+        "member": "_underwaterThrowDropoffRange",
+        "cpp_type": "int",
+        "initializer": "99",
+        "value": 99
+      },
+      "throwDropoff": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:347",
+        "member": "_throwDropoff",
+        "cpp_type": "int",
+        "initializer": "5",
+        "value": 5
+      },
+      "bigSprite": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:349",
+        "member": "_bigSprite",
+        "cpp_type": "int",
+        "initializer": "-1",
+        "value": -1
+      },
+      "floorSprite": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:350",
+        "member": "_floorSprite",
+        "cpp_type": "int",
+        "initializer": "-1",
+        "value": -1
+      },
+      "handSprite": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:351",
+        "member": "_handSprite",
+        "cpp_type": "int",
+        "initializer": "120",
+        "value": 120
+      },
+      "bulletSprite": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:353",
+        "member": "_bulletSprite",
+        "cpp_type": "int",
+        "initializer": "-1",
+        "value": -1
+      },
+      "specialIconSprite": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:354",
+        "member": "_specialIconSprite",
+        "cpp_type": "int",
+        "initializer": "-1",
+        "value": -1
+      },
+      "reloadSound": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleItem.cpp:356",
+        "member": "_reloadSound",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "primeSound": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleItem.cpp:357",
+        "member": "_primeSound",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "unprimeSound": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleItem.cpp:358",
+        "member": "_unprimeSound",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "fireSound": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleItem.cpp:359",
+        "member": "_fireSound",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "hitSound": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleItem.cpp:360",
+        "member": "_hitSound",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "hitMissSound": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleItem.cpp:361",
+        "member": "_hitMissSound",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "meleeSound": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleItem.cpp:362",
+        "member": "_meleeSound",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "meleeHitSound": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleItem.cpp:363",
+        "member": "_meleeHitSound",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "meleeMissSound": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleItem.cpp:364",
+        "member": "_meleeMissSound",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "psiSound": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleItem.cpp:365",
+        "member": "_psiSound",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "psiMissSound": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleItem.cpp:366",
+        "member": "_psiMissSound",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "explosionHitSound": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleItem.cpp:367",
+        "member": "_explosionHitSound",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "hitAnimation": {
+        "kind": "fixed",
+        "reason": "RuleItem constructor/RuleItemFuseTrigger member initializers; explicit values override.",
+        "source": "RuleItem.cpp:369",
+        "member": "_hitAnimation",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "hitMissAnimation": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:370",
+        "member": "_hitMissAnimation",
+        "cpp_type": "int",
+        "initializer": "-1",
+        "value": -1
+      },
+      "meleeAnimation": {
+        "kind": "fixed",
+        "reason": "RuleItem constructor/RuleItemFuseTrigger member initializers; explicit values override.",
+        "source": "RuleItem.cpp:371",
+        "member": "_meleeAnimation",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "meleeMissAnimation": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:372",
+        "member": "_meleeMissAnimation",
+        "cpp_type": "int",
+        "initializer": "-1",
+        "value": -1
+      },
+      "psiAnimation": {
+        "kind": "fixed",
+        "reason": "RuleItem constructor/RuleItemFuseTrigger member initializers; explicit values override.",
+        "source": "RuleItem.cpp:373",
+        "member": "_psiAnimation",
+        "cpp_type": "int",
+        "initializer": "-1",
+        "value": -1
+      },
+      "psiMissAnimation": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:374",
+        "member": "_psiMissAnimation",
+        "cpp_type": "int",
+        "initializer": "-1",
+        "value": -1
+      },
+      "hitAnimFrames": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:376",
+        "member": "_hitAnimFrames",
+        "cpp_type": "int",
+        "initializer": "-1",
+        "value": -1
+      },
+      "hitMissAnimFrames": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:377",
+        "member": "_hitMissAnimFrames",
+        "cpp_type": "int",
+        "initializer": "-1",
+        "value": -1
+      },
+      "meleeAnimFrames": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:378",
+        "member": "_meleeAnimFrames",
+        "cpp_type": "int",
+        "initializer": "-1",
+        "value": -1
+      },
+      "meleeMissAnimFrames": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:379",
+        "member": "_meleeMissAnimFrames",
+        "cpp_type": "int",
+        "initializer": "-1",
+        "value": -1
+      },
+      "psiAnimFrames": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:380",
+        "member": "_psiAnimFrames",
+        "cpp_type": "int",
+        "initializer": "-1",
+        "value": -1
+      },
+      "psiMissAnimFrames": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:381",
+        "member": "_psiMissAnimFrames",
+        "cpp_type": "int",
+        "initializer": "-1",
+        "value": -1
+      },
+      "battleType": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:383",
+        "member": "_battleType",
+        "cpp_type": "BattleType",
+        "initializer": "BT_NONE",
+        "value": 0
+      },
+      "damageType": {
+        "kind": "conditional",
+        "reason": "Resolved by audited field-specific loader/afterLoad fallback; otherwise explicitly context-dependent.",
+        "source": "RuleItem.cpp:433",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "blastRadius": {
+        "kind": "conditional",
+        "reason": "Legacy alias or nested action/ammo/damage loader; resolve only with sufficient context.",
+        "source": "RuleItem.cpp:439",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "damageAlter": {
+        "kind": "conditional",
+        "reason": "Resolved by audited field-specific loader/afterLoad fallback; otherwise explicitly context-dependent.",
+        "source": "RuleItem.cpp:440",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "meleeType": {
+        "kind": "conditional",
+        "reason": "Resolved by audited field-specific loader/afterLoad fallback; otherwise explicitly context-dependent.",
+        "source": "RuleItem.cpp:445",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "meleeAlter": {
+        "kind": "conditional",
+        "reason": "Resolved by audited field-specific loader/afterLoad fallback; otherwise explicitly context-dependent.",
+        "source": "RuleItem.cpp:451",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "skillApplied": {
+        "kind": "conditional",
+        "reason": "Legacy alias or nested action/ammo/damage loader; resolve only with sufficient context.",
+        "source": "RuleItem.cpp:456",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "strengthApplied": {
+        "kind": "conditional",
+        "reason": "Legacy alias or nested action/ammo/damage loader; resolve only with sufficient context.",
+        "source": "RuleItem.cpp:468",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "power": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:474",
+        "member": "_power",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "powerForAnimation": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:475",
+        "member": "_powerForAnimation",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "hidePower": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:476",
+        "member": "_hidePower",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "ignoreAmmoPower": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:477",
+        "member": "_ignoreAmmoPower",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "painKillerActionName": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:478",
+        "member": "_painKillerActionName",
+        "cpp_type": "std::string",
+        "initializer": "\"STR_PAIN_KILLER\"",
+        "value": "STR_PAIN_KILLER"
+      },
+      "stimulantActionName": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:479",
+        "member": "_stimulantActionName",
+        "cpp_type": "std::string",
+        "initializer": "\"STR_STIMULANT\"",
+        "value": "STR_STIMULANT"
+      },
+      "healActionName": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:480",
+        "member": "_healActionName",
+        "cpp_type": "std::string",
+        "initializer": "\"STR_HEAL\"",
+        "value": "STR_HEAL"
+      },
+      "medikitActionName": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:481",
+        "member": "_medikitActionName",
+        "cpp_type": "std::string",
+        "initializer": "\"STR_USE_MEDI_KIT\"",
+        "value": "STR_USE_MEDI_KIT"
+      },
+      "psiAttackName": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "RuleItem.cpp:482",
+        "member": "_psiAttackName",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "primeActionName": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:483",
+        "member": "_primeActionName",
+        "cpp_type": "std::string",
+        "initializer": "\"STR_PRIME_GRENADE\"",
+        "value": "STR_PRIME_GRENADE"
+      },
+      "primeActionMessage": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:484",
+        "member": "_primeActionMessage",
+        "cpp_type": "std::string",
+        "initializer": "\"STR_GRENADE_IS_ACTIVATED\"",
+        "value": "STR_GRENADE_IS_ACTIVATED"
+      },
+      "unprimeActionName": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "RuleItem.cpp:485",
+        "member": "_unprimeActionName",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "unprimeActionMessage": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:486",
+        "member": "_unprimeActionMessage",
+        "cpp_type": "std::string",
+        "initializer": "\"STR_GRENADE_IS_DEACTIVATED\"",
+        "value": "STR_GRENADE_IS_DEACTIVATED"
+      },
+      "sellActionMessage": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "RuleItem.cpp:487",
+        "member": "_sellActionMessage",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "fuseType": {
+        "kind": "conditional",
+        "reason": "Resolved by audited field-specific loader/afterLoad fallback; otherwise explicitly context-dependent.",
+        "source": "RuleItem.cpp:488",
+        "member": "_fuseType",
+        "cpp_type": "BattleFuseType",
+        "initializer": "BFT_NONE"
+      },
+      "hiddenOnMinimap": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:489",
+        "member": "_hiddenOnMinimap",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "clipSize": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:490",
+        "member": "_clipSize",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "accuracyAimed": {
+        "kind": "conditional",
+        "reason": "Action constructor baseline 0; action-level conf/legacy overrides are composed by the shared resolver.",
+        "source": "RuleItem.cpp:494",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "accuracyAuto": {
+        "kind": "conditional",
+        "reason": "Action constructor baseline 0; action-level conf/legacy overrides are composed by the shared resolver.",
+        "source": "RuleItem.cpp:495",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "accuracySnap": {
+        "kind": "conditional",
+        "reason": "Action constructor baseline 0; action-level conf/legacy overrides are composed by the shared resolver.",
+        "source": "RuleItem.cpp:496",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "accuracyMelee": {
+        "kind": "conditional",
+        "reason": "Action constructor baseline 0; action-level conf/legacy overrides are composed by the shared resolver.",
+        "source": "RuleItem.cpp:497",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "accuracyUse": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:498",
+        "member": "_accuracyUse",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "accuracyMindControl": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:499",
+        "member": "_accuracyMind",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "accuracyPanic": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:500",
+        "member": "_accuracyPanic",
+        "cpp_type": "int",
+        "initializer": "20",
+        "value": 20
+      },
+      "accuracyThrow": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:501",
+        "member": "_accuracyThrow",
+        "cpp_type": "int",
+        "initializer": "100",
+        "value": 100
+      },
+      "accuracyCloseQuarters": {
+        "kind": "conditional",
+        "reason": "OXCE nullable/mod-global/battleType-dependent fallback; explicit or resolvable rule context takes precedence.",
+        "source": "RuleItem.cpp:502",
+        "member": "_accuracyCloseQuarters",
+        "cpp_type": "int",
+        "initializer": "-1"
+      },
+      "noLOSAccuracyPenalty": {
+        "kind": "conditional",
+        "reason": "OXCE nullable/mod-global/battleType-dependent fallback; explicit or resolvable rule context takes precedence.",
+        "source": "RuleItem.cpp:503",
+        "member": "_noLOSAccuracyPenalty",
+        "cpp_type": "int",
+        "initializer": "-1"
+      },
+      "isExplodingInHands": {
+        "kind": "conditional",
+        "reason": "Legacy alias or nested action/ammo/damage loader; resolve only with sufficient context.",
+        "source": "RuleItem.cpp:504",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "explodeInventory": {
+        "kind": "conditional",
+        "reason": "OXCE nullable/mod-global/battleType-dependent fallback; explicit or resolvable rule context takes precedence.",
+        "source": "RuleItem.cpp:511",
+        "member": "_explodeInventory",
+        "cpp_type": "int",
+        "initializer": "-1"
+      },
+      "flatRate": {
+        "kind": "conditional",
+        "reason": "Legacy alias or nested action/ammo/damage loader; resolve only with sufficient context.",
+        "source": "RuleItem.cpp:524",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "ammo": {
+        "kind": "conditional",
+        "reason": "Legacy alias or nested action/ammo/damage loader; resolve only with sufficient context.",
+        "source": "RuleItem.cpp:551",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "specialChance": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:559",
+        "member": "_specialChance",
+        "cpp_type": "int",
+        "initializer": "100",
+        "value": 100
+      },
+      "twoHanded": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:560",
+        "member": "_twoHanded",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "blockBothHands": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:561",
+        "member": "_blockBothHands",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "waypoints": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:562",
+        "member": "_waypoints",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "fixedWeapon": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:563",
+        "member": "_fixedWeapon",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "fixedWeaponShow": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:564",
+        "member": "_fixedWeaponShow",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "inventoryMoveCost": {
+        "kind": "fixed",
+        "reason": "_inventoryMoveCostPercent member initializer in RuleItem.h.",
+        "source": "RuleItem.cpp:565",
+        "member": "",
+        "cpp_type": "",
+        "initializer": "",
+        "value": 100
+      },
+      "defaultInventorySlot": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "RuleItem.cpp:566",
+        "member": "_defaultInventorySlotName",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "defaultInvSlotX": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:567",
+        "member": "_defaultInvSlotX",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "defaultInvSlotY": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:568",
+        "member": "_defaultInvSlotY",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "supportedInventorySections": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleItem.cpp:569",
+        "member": "_supportedInventorySectionsNames",
+        "cpp_type": "std::vector<std::string>",
+        "initializer": "",
+        "value": []
+      },
+      "isConsumable": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:570",
+        "member": "_isConsumable",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "isFireExtinguisher": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:571",
+        "member": "_isFireExtinguisher",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "isAmmoRechargeable": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:572",
+        "member": "_isAmmoRechargeable",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "specialUseEmptyHand": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:573",
+        "member": "_specialUseEmptyHand",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "specialUseEmptyHandShow": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:574",
+        "member": "_specialUseEmptyHandShow",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "invWidth": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:575",
+        "member": "_invWidth",
+        "cpp_type": "int",
+        "initializer": "1",
+        "value": 1
+      },
+      "invHeight": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:576",
+        "member": "_invHeight",
+        "cpp_type": "int",
+        "initializer": "1",
+        "value": 1
+      },
+      "painKiller": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:578",
+        "member": "_painKiller",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "heal": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:579",
+        "member": "_heal",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "stimulant": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:580",
+        "member": "_stimulant",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "woundRecovery": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:581",
+        "member": "_woundRecovery",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "healthRecovery": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:582",
+        "member": "_healthRecovery",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "stunRecovery": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:583",
+        "member": "_stunRecovery",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "energyRecovery": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:584",
+        "member": "_energyRecovery",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "manaRecovery": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:585",
+        "member": "_manaRecovery",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "moraleRecovery": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:586",
+        "member": "_moraleRecovery",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "painKillerRecovery": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:587",
+        "member": "_painKillerRecovery",
+        "cpp_type": "float",
+        "initializer": "1.0f",
+        "value": 1.0
+      },
+      "medikitType": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:588",
+        "member": "_medikitType",
+        "cpp_type": "BattleMediKitType",
+        "initializer": "BMT_NORMAL",
+        "value": 0
+      },
+      "medikitTargetSelf": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:589",
+        "member": "_medikitTargetSelf",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "medikitTargetImmune": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:590",
+        "member": "_medikitTargetImmune",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "medikitTargetMatrix": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:591",
+        "member": "_medikitTargetMatrix",
+        "cpp_type": "int",
+        "initializer": "63",
+        "value": 63
+      },
+      "medikitBackground": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "RuleItem.cpp:592",
+        "member": "_medikitBackground",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "recoveryPoints": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:594",
+        "member": "_recoveryPoints",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "armor": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:595",
+        "member": "_armor",
+        "cpp_type": "int",
+        "initializer": "20",
+        "value": 20
+      },
+      "turretType": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:596",
+        "member": "_turretType",
+        "cpp_type": "int",
+        "initializer": "-1",
+        "value": -1
+      },
+      "ai": {
+        "kind": "fixed",
+        "reason": "RuleItem constructor _aiUseDelay/_aiMeleeHitCount.",
+        "source": "RuleItem.cpp:597",
+        "member": "",
+        "cpp_type": "",
+        "initializer": "",
+        "value": {
+          "useDelay": -1,
+          "meleeHitCount": 25
+        }
+      },
+      "recover": {
+        "kind": "fixed",
+        "reason": "RuleItem constructor/RuleItemFuseTrigger member initializers; explicit values override.",
+        "source": "RuleItem.cpp:602",
+        "member": "_recover",
+        "cpp_type": "bool",
+        "initializer": "true",
+        "value": true
+      },
+      "recoverCorpse": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:603",
+        "member": "_recoverCorpse",
+        "cpp_type": "bool",
+        "initializer": "true",
+        "value": true
+      },
+      "ignoreInBaseDefense": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:604",
+        "member": "_ignoreInBaseDefense",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "ignoreInCraftEquip": {
+        "kind": "conditional",
+        "reason": "Resolved by audited field-specific loader/afterLoad fallback; otherwise explicitly context-dependent.",
+        "source": "RuleItem.cpp:605",
+        "member": "_ignoreInCraftEquip",
+        "cpp_type": "bool",
+        "initializer": "true"
+      },
+      "liveAlien": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:606",
+        "member": "_liveAlien",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "prisonType": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:607",
+        "member": "_liveAlienPrisonType",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "attraction": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:608",
+        "member": "_attraction",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "arcingShot": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:609",
+        "member": "_arcingShot",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "experienceTrainingMode": {
+        "kind": "fixed",
+        "reason": "RuleItem constructor/RuleItemFuseTrigger member initializers; explicit values override.",
+        "source": "RuleItem.cpp:610",
+        "member": "_experienceTrainingMode",
+        "cpp_type": "ExperienceTrainingMode",
+        "initializer": "ETM_DEFAULT",
+        "value": 0
+      },
+      "manaExperience": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:611",
+        "member": "_manaExperience",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "loadOrder": {
+        "kind": "conditional",
+        "reason": "Defaults to effective listOrder in RuleItem::afterLoad.",
+        "source": "RuleItem.cpp:612",
+        "member": "_loadOrder",
+        "cpp_type": "int",
+        "initializer": "0"
+      },
+      "listOrder": {
+        "kind": "conditional",
+        "reason": "Effective source enumeration/list ordering supplied by the mod loader.",
+        "source": "RuleItem.cpp:613",
+        "member": "_listOrder",
+        "cpp_type": "int",
+        "initializer": "listOrder"
+      },
+      "maxRange": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:614",
+        "member": "_maxRange",
+        "cpp_type": "int",
+        "initializer": "200",
+        "value": 200
+      },
+      "aimRange": {
+        "kind": "conditional",
+        "reason": "Action constructor baseline 200; action-level conf/legacy overrides are composed by the shared resolver.",
+        "source": "RuleItem.cpp:615",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "autoRange": {
+        "kind": "conditional",
+        "reason": "Action constructor baseline 7; action-level conf/legacy overrides are composed by the shared resolver.",
+        "source": "RuleItem.cpp:616",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "snapRange": {
+        "kind": "conditional",
+        "reason": "Action constructor baseline 15; action-level conf/legacy overrides are composed by the shared resolver.",
+        "source": "RuleItem.cpp:617",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "minRange": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:618",
+        "member": "_minRange",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "dropoff": {
+        "kind": "conditional",
+        "reason": "OXCE nullable/mod-global/battleType-dependent fallback; explicit or resolvable rule context takes precedence.",
+        "source": "RuleItem.cpp:619",
+        "member": "_dropoff",
+        "cpp_type": "int",
+        "initializer": "2"
+      },
+      "bulletSpeed": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:620",
+        "member": "_bulletSpeed",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "explosionSpeed": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:621",
+        "member": "_explosionSpeed",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "autoShots": {
+        "kind": "conditional",
+        "reason": "Action constructor baseline 3; action-level conf/legacy overrides are composed by the shared resolver.",
+        "source": "RuleItem.cpp:622",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "shotgunPellets": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:623",
+        "member": "_shotgunPellets",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "shotgunBehavior": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:624",
+        "member": "_shotgunBehaviorType",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "shotgunSpread": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:625",
+        "member": "_shotgunSpread",
+        "cpp_type": "int",
+        "initializer": "100",
+        "value": 100
+      },
+      "shotgunChoke": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:626",
+        "member": "_shotgunChoke",
+        "cpp_type": "int",
+        "initializer": "100",
+        "value": 100
+      },
+      "zombieUnitByArmorMale": {
+        "kind": "fixed",
+        "reason": "Default-constructed map.",
+        "source": "RuleItem.cpp:628",
+        "member": "_zombieUnitByArmorMale",
+        "cpp_type": "std::map<std::string, std::string>",
+        "initializer": "",
+        "value": {}
+      },
+      "zombieUnitByArmorFemale": {
+        "kind": "fixed",
+        "reason": "Default-constructed map.",
+        "source": "RuleItem.cpp:629",
+        "member": "_zombieUnitByArmorFemale",
+        "cpp_type": "std::map<std::string, std::string>",
+        "initializer": "",
+        "value": {}
+      },
+      "zombieUnitByType": {
+        "kind": "fixed",
+        "reason": "Default-constructed map.",
+        "source": "RuleItem.cpp:630",
+        "member": "_zombieUnitByType",
+        "cpp_type": "std::map<std::string, std::string>",
+        "initializer": "",
+        "value": {}
+      },
+      "zombieUnit": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "RuleItem.cpp:631",
+        "member": "_zombieUnit",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "spawnUnit": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "RuleItem.cpp:632",
+        "member": "_spawnUnitName",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "spawnItem": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "RuleItem.cpp:633",
+        "member": "_spawnItemName",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "spawnUnitFaction": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:634",
+        "member": "_spawnUnitFaction",
+        "cpp_type": "UnitFaction",
+        "initializer": "FACTION_NONE",
+        "value": -1
+      },
+      "zombieUnitFaction": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:635",
+        "member": "_zombieUnitFaction",
+        "cpp_type": "UnitFaction",
+        "initializer": "FACTION_HOSTILE",
+        "value": 1
+      },
+      "spawnUnitChance": {
+        "kind": "conditional",
+        "reason": "Nullable chance falls back to specialChance.",
+        "source": "RuleItem.cpp:636",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "zombieUnitChance": {
+        "kind": "conditional",
+        "reason": "Nullable chance falls back to specialChance.",
+        "source": "RuleItem.cpp:637",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "spawnItemChance": {
+        "kind": "conditional",
+        "reason": "Nullable chance falls back to specialChance.",
+        "source": "RuleItem.cpp:638",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "psiTargetMatrix": {
+        "kind": "conditional",
+        "reason": "OXCE nullable/mod-global/battleType-dependent fallback; explicit or resolvable rule context takes precedence.",
+        "source": "RuleItem.cpp:641",
+        "member": "_targetMatrix",
+        "cpp_type": "int",
+        "initializer": "7"
+      },
+      "targetMatrix": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:643",
+        "member": "_targetMatrix",
+        "cpp_type": "int",
+        "initializer": "7",
+        "value": 7
+      },
+      "convertToCivilian": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:644",
+        "member": "_convertToCivilian",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "LOSRequired": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:645",
+        "member": "_LOSRequired",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "meleePower": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:646",
+        "member": "_meleePower",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "underwaterOnly": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:647",
+        "member": "_underwaterOnly",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "landOnly": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:648",
+        "member": "_landOnly",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "specialType": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:649",
+        "member": "_specialType",
+        "cpp_type": "int",
+        "initializer": "-1",
+        "value": -1
+      },
+      "vaporColor": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:651",
+        "member": "_vaporColor",
+        "cpp_type": "int",
+        "initializer": "-1",
+        "value": -1
+      },
+      "vaporDensity": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:652",
+        "member": "_vaporDensity",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "vaporProbability": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:653",
+        "member": "_vaporProbability",
+        "cpp_type": "int",
+        "initializer": "15",
+        "value": 15
+      },
+      "vaporColorSurface": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:655",
+        "member": "_vaporColorSurface",
+        "cpp_type": "int",
+        "initializer": "-1",
+        "value": -1
+      },
+      "vaporDensitySurface": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:656",
+        "member": "_vaporDensitySurface",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "vaporProbabilitySurface": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:657",
+        "member": "_vaporProbabilitySurface",
+        "cpp_type": "int",
+        "initializer": "15",
+        "value": 15
+      },
+      "customItemPreviewIndex": {
+        "kind": "fixed",
+        "reason": "Constructor push_back(Mod::NO_SURFACE).",
+        "source": "RuleItem.cpp:659",
+        "member": "_customItemPreviewIndex",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": [
+          -1
+        ]
+      },
+      "kneelBonus": {
+        "kind": "conditional",
+        "reason": "OXCE nullable/mod-global/battleType-dependent fallback; explicit or resolvable rule context takes precedence.",
+        "source": "RuleItem.cpp:660",
+        "member": "_kneelBonus",
+        "cpp_type": "int",
+        "initializer": "-1"
+      },
+      "oneHandedPenalty": {
+        "kind": "conditional",
+        "reason": "OXCE nullable/mod-global/battleType-dependent fallback; explicit or resolvable rule context takes precedence.",
+        "source": "RuleItem.cpp:661",
+        "member": "_oneHandedPenalty",
+        "cpp_type": "int",
+        "initializer": "-1"
+      },
+      "monthlySalary": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:662",
+        "member": "_monthlySalary",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "monthlyMaintenance": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:663",
+        "member": "_monthlyMaintenance",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "sprayWaypoints": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:664",
+        "member": "_sprayWaypoints",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "powerRangeReduction": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:673",
+        "member": "_powerRangeReduction",
+        "cpp_type": "float",
+        "initializer": "0",
+        "value": 0
+      },
+      "powerRangeThreshold": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:674",
+        "member": "_powerRangeThreshold",
+        "cpp_type": "float",
+        "initializer": "0",
+        "value": 0
+      },
+      "psiRequired": {
+        "kind": "conditional",
+        "reason": "OXCE nullable/mod-global/battleType-dependent fallback; explicit or resolvable rule context takes precedence.",
+        "source": "RuleItem.cpp:676",
+        "member": "_psiReqiured",
+        "cpp_type": "bool",
+        "initializer": "false"
+      },
+      "manaRequired": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleItem.cpp:677",
+        "member": "_manaRequired",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "type": {
+        "kind": "required",
+        "reason": "Definition identity supplied at construction.",
+        "source": "RuleItem.cpp:constructor"
+      },
+      "fuseTriggerEvents": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "fixed",
+        "reason": "RuleItem constructor/RuleItemFuseTrigger member initializers; explicit values override.",
+        "value": {
+          "defaultBehavior": true,
+          "throwTrigger": false,
+          "throwExplode": false,
+          "proximityTrigger": false,
+          "proximityExplode": false
+        }
+      },
+      "costUse": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "Resolved by audited field-specific loader/afterLoad fallback; otherwise explicitly context-dependent."
+      },
+      "flatUse": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "Resolved by audited field-specific loader/afterLoad fallback; otherwise explicitly context-dependent."
+      },
+      "accuracyMultiplier": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "RuleStatBonus formula or script; actor-dependent rather than a fixed scalar."
+      },
+      "confAimed": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "Resolved by audited field-specific loader/afterLoad fallback; otherwise explicitly context-dependent."
+      },
+      "confSnap": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "Resolved by audited field-specific loader/afterLoad fallback; otherwise explicitly context-dependent."
+      },
+      "confAuto": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "Resolved by audited field-specific loader/afterLoad fallback; otherwise explicitly context-dependent."
+      },
+      "confMelee": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "Resolved by audited field-specific loader/afterLoad fallback; otherwise explicitly context-dependent."
+      },
+      "tuAuto": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "Action constructor baseline 0; action-level conf/legacy overrides are composed by the shared resolver."
+      },
+      "tuSnap": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "Action constructor baseline 0; action-level conf/legacy overrides are composed by the shared resolver."
+      },
+      "tuAimed": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "Action constructor baseline 0; action-level conf/legacy overrides are composed by the shared resolver."
+      },
+      "tuMelee": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "Action constructor baseline 0; action-level conf/legacy overrides are composed by the shared resolver."
+      },
+      "tuUse": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "Action constructor baseline 25; action-level conf/legacy overrides are composed by the shared resolver."
+      },
+      "tuThrow": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "Action constructor baseline 25; action-level conf/legacy overrides are composed by the shared resolver."
+      },
+      "tuPrime": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "Action constructor baseline 50; action-level conf/legacy overrides are composed by the shared resolver."
+      },
+      "tuUnprime": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "Action constructor baseline 25; action-level conf/legacy overrides are composed by the shared resolver."
+      },
+      "tuLoad": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "Legacy ammo slot 0 plus ammo slot-specific overrides; ammo-slot context is required."
+      },
+      "tuUnload": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "Legacy ammo slot 0 plus ammo slot-specific overrides; ammo-slot context is required."
+      },
+      "compatibleAmmo": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "Legacy ammo slot 0 plus ammo slot-specific overrides; ammo-slot context is required."
+      },
+      "damageBonus": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "RuleStatBonus formula or script; actor-dependent rather than a fixed scalar."
+      },
+      "meleeBonus": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "RuleStatBonus formula or script; actor-dependent rather than a fixed scalar."
+      },
+      "meleeMultiplier": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "RuleStatBonus formula or script; actor-dependent rather than a fixed scalar."
+      },
+      "throwMultiplier": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "RuleStatBonus formula or script; actor-dependent rather than a fixed scalar."
+      },
+      "closeQuartersMultiplier": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "RuleStatBonus formula or script; actor-dependent rather than a fixed scalar."
+      },
+      "costAimed": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "RuleItemUseCostRule/RuleItemUseFlatRule helper; nullable per-component action fallback."
+      },
+      "flatAimed": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "RuleItemUseCostRule/RuleItemUseFlatRule helper; nullable per-component action fallback."
+      },
+      "costAuto": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "RuleItemUseCostRule/RuleItemUseFlatRule helper; nullable per-component action fallback."
+      },
+      "flatAuto": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "RuleItemUseCostRule/RuleItemUseFlatRule helper; nullable per-component action fallback."
+      },
+      "costSnap": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "RuleItemUseCostRule/RuleItemUseFlatRule helper; nullable per-component action fallback."
+      },
+      "flatSnap": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "RuleItemUseCostRule/RuleItemUseFlatRule helper; nullable per-component action fallback."
+      },
+      "costMelee": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "RuleItemUseCostRule/RuleItemUseFlatRule helper; nullable per-component action fallback."
+      },
+      "flatMelee": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "RuleItemUseCostRule/RuleItemUseFlatRule helper; nullable per-component action fallback."
+      },
+      "tuMindControl": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "RuleItemUseCostRule/RuleItemUseFlatRule helper; nullable per-component action fallback."
+      },
+      "costMindControl": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "RuleItemUseCostRule/RuleItemUseFlatRule helper; nullable per-component action fallback."
+      },
+      "tuPanic": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "RuleItemUseCostRule/RuleItemUseFlatRule helper; nullable per-component action fallback."
+      },
+      "costPanic": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "RuleItemUseCostRule/RuleItemUseFlatRule helper; nullable per-component action fallback."
+      },
+      "costThrow": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "RuleItemUseCostRule/RuleItemUseFlatRule helper; nullable per-component action fallback."
+      },
+      "flatThrow": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "RuleItemUseCostRule/RuleItemUseFlatRule helper; nullable per-component action fallback."
+      },
+      "costPrime": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "RuleItemUseCostRule/RuleItemUseFlatRule helper; nullable per-component action fallback."
+      },
+      "flatPrime": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "RuleItemUseCostRule/RuleItemUseFlatRule helper; nullable per-component action fallback."
+      },
+      "costUnprime": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "RuleItemUseCostRule/RuleItemUseFlatRule helper; nullable per-component action fallback."
+      },
+      "flatUnprime": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "conditional",
+        "reason": "RuleItemUseCostRule/RuleItemUseFlatRule helper; nullable per-component action fallback."
+      },
+      "scripts": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "unresolved",
+        "reason": "Script/tag registry or script execution context; no synthesized runtime result."
+      },
+      "tags": {
+        "source": "RuleItem.cpp:load/afterLoad",
+        "kind": "unresolved",
+        "reason": "Script/tag registry or script execution context; no synthesized runtime result."
+      }
+    },
+    "soldiers": {
+      "refNode": {
+        "kind": "structural",
+        "reason": "Inheritance reference, not a defaulted value.",
+        "source": "RuleSoldier.cpp:77",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "prefix": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "RuleSoldier.cpp:82",
+        "member": "_prefix",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "requires": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleSoldier.cpp:85",
+        "member": "_requireNames",
+        "cpp_type": "std::vector<std::string>",
+        "initializer": "",
+        "value": []
+      },
+      "requiresBuyBaseFunc": {
+        "kind": "fixed",
+        "reason": "Empty default-constructed collection; loader only populates from present keys.",
+        "source": "RuleSoldier.cpp:86",
+        "member": "_requiresBuyBaseFunc",
+        "cpp_type": "RuleBaseFacilityFunctions",
+        "initializer": "",
+        "value": []
+      },
+      "requiresBuyCountry": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "RuleSoldier.cpp:87",
+        "member": "_requiresBuyCountry",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "minStats": {
+        "kind": "fixed",
+        "reason": "UnitStats constructor components default to zero; per-load nonzero merge.",
+        "source": "RuleSoldier.cpp:90",
+        "member": "_minStats",
+        "cpp_type": "UnitStats",
+        "initializer": "",
+        "value": {
+          "tu": 0,
+          "stamina": 0,
+          "health": 0,
+          "bravery": 0,
+          "reactions": 0,
+          "firing": 0,
+          "throwing": 0,
+          "strength": 0,
+          "psiStrength": 0,
+          "psiSkill": 0,
+          "melee": 0,
+          "mana": 0
+        }
+      },
+      "maxStats": {
+        "kind": "fixed",
+        "reason": "UnitStats constructor components default to zero; per-load nonzero merge.",
+        "source": "RuleSoldier.cpp:91",
+        "member": "_maxStats",
+        "cpp_type": "UnitStats",
+        "initializer": "",
+        "value": {
+          "tu": 0,
+          "stamina": 0,
+          "health": 0,
+          "bravery": 0,
+          "reactions": 0,
+          "firing": 0,
+          "throwing": 0,
+          "strength": 0,
+          "psiStrength": 0,
+          "psiSkill": 0,
+          "melee": 0,
+          "mana": 0
+        }
+      },
+      "statCaps": {
+        "kind": "fixed",
+        "reason": "UnitStats constructor components default to zero; per-load nonzero merge.",
+        "source": "RuleSoldier.cpp:92",
+        "member": "_statCaps",
+        "cpp_type": "UnitStats",
+        "initializer": "",
+        "value": {
+          "tu": 0,
+          "stamina": 0,
+          "health": 0,
+          "bravery": 0,
+          "reactions": 0,
+          "firing": 0,
+          "throwing": 0,
+          "strength": 0,
+          "psiStrength": 0,
+          "psiSkill": 0,
+          "melee": 0,
+          "mana": 0
+        }
+      },
+      "trainingStatCaps": {
+        "kind": "conditional",
+        "reason": "Resolved by audited field-specific loader/afterLoad fallback; otherwise explicitly context-dependent.",
+        "source": "RuleSoldier.cpp:93",
+        "member": "_trainingStatCaps",
+        "cpp_type": "UnitStats",
+        "initializer": ""
+      },
+      "dogfightExperience": {
+        "kind": "fixed",
+        "reason": "UnitStats constructor components default to zero; per-load nonzero merge.",
+        "source": "RuleSoldier.cpp:101",
+        "member": "_dogfightExperience",
+        "cpp_type": "UnitStats",
+        "initializer": "",
+        "value": {
+          "tu": 0,
+          "stamina": 0,
+          "health": 0,
+          "bravery": 0,
+          "reactions": 0,
+          "firing": 0,
+          "throwing": 0,
+          "strength": 0,
+          "psiStrength": 0,
+          "psiSkill": 0,
+          "melee": 0,
+          "mana": 0
+        }
+      },
+      "armor": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "RuleSoldier.cpp:102",
+        "member": "_armorName",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "specialWeapon": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "RuleSoldier.cpp:103",
+        "member": "_specWeaponName",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "armorForAvatar": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "RuleSoldier.cpp:104",
+        "member": "_armorForAvatar",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "avatarOffsetX": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleSoldier.cpp:105",
+        "member": "_avatarOffsetX",
+        "cpp_type": "int",
+        "initializer": "67",
+        "value": 67
+      },
+      "avatarOffsetY": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleSoldier.cpp:106",
+        "member": "_avatarOffsetY",
+        "cpp_type": "int",
+        "initializer": "48",
+        "value": 48
+      },
+      "flagOffset": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleSoldier.cpp:107",
+        "member": "_flagOffset",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "allowPromotion": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleSoldier.cpp:108",
+        "member": "_allowPromotion",
+        "cpp_type": "bool",
+        "initializer": "true",
+        "value": true
+      },
+      "allowPiloting": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleSoldier.cpp:109",
+        "member": "_allowPiloting",
+        "cpp_type": "bool",
+        "initializer": "true",
+        "value": true
+      },
+      "monthlyBuyLimit": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleSoldier.cpp:110",
+        "member": "_monthlyBuyLimit",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "monthlyBuyLimitMessage": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "RuleSoldier.cpp:111",
+        "member": "_monthlyBuyLimitMessage",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "costBuy": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleSoldier.cpp:112",
+        "member": "_costBuy",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "costSalary": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleSoldier.cpp:113",
+        "member": "_costSalary",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "costSalarySquaddie": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleSoldier.cpp:114",
+        "member": "_costSalarySquaddie",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "costSalarySergeant": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleSoldier.cpp:115",
+        "member": "_costSalarySergeant",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "costSalaryCaptain": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleSoldier.cpp:116",
+        "member": "_costSalaryCaptain",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "costSalaryColonel": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleSoldier.cpp:117",
+        "member": "_costSalaryColonel",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "costSalaryCommander": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleSoldier.cpp:118",
+        "member": "_costSalaryCommander",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "standHeight": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleSoldier.cpp:119",
+        "member": "_standHeight",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "kneelHeight": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleSoldier.cpp:120",
+        "member": "_kneelHeight",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "floatHeight": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleSoldier.cpp:121",
+        "member": "_floatHeight",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "femaleFrequency": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleSoldier.cpp:122",
+        "member": "_femaleFrequency",
+        "cpp_type": "int",
+        "initializer": "50",
+        "value": 50
+      },
+      "value": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleSoldier.cpp:123",
+        "member": "_value",
+        "cpp_type": "int",
+        "initializer": "20",
+        "value": 20
+      },
+      "transferTime": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleSoldier.cpp:124",
+        "member": "_transferTime",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "moraleLossWhenKilled": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleSoldier.cpp:125",
+        "member": "_moraleLossWhenKilled",
+        "cpp_type": "int",
+        "initializer": "100",
+        "value": 100
+      },
+      "showTypeInInventory": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleSoldier.cpp:126",
+        "member": "_showTypeInInventory",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "deathMale": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleSoldier.cpp:128",
+        "member": "_deathSoundMale",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "deathFemale": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleSoldier.cpp:129",
+        "member": "_deathSoundFemale",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "panicMale": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleSoldier.cpp:130",
+        "member": "_panicSoundMale",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "panicFemale": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleSoldier.cpp:131",
+        "member": "_panicSoundFemale",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "berserkMale": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleSoldier.cpp:132",
+        "member": "_berserkSoundMale",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "berserkFemale": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleSoldier.cpp:133",
+        "member": "_berserkSoundFemale",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "selectUnitMale": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleSoldier.cpp:135",
+        "member": "_selectUnitSoundMale",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "selectUnitFemale": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleSoldier.cpp:136",
+        "member": "_selectUnitSoundFemale",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "startMovingMale": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleSoldier.cpp:137",
+        "member": "_startMovingSoundMale",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "startMovingFemale": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleSoldier.cpp:138",
+        "member": "_startMovingSoundFemale",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "selectWeaponMale": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleSoldier.cpp:139",
+        "member": "_selectWeaponSoundMale",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "selectWeaponFemale": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleSoldier.cpp:140",
+        "member": "_selectWeaponSoundFemale",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "annoyedMale": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleSoldier.cpp:141",
+        "member": "_annoyedSoundMale",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "annoyedFemale": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleSoldier.cpp:142",
+        "member": "_annoyedSoundFemale",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "soldierNames": {
+        "kind": "conditional",
+        "reason": "Soldier name pools may be populated from game data/name files; no invented selection.",
+        "source": "RuleSoldier.cpp:144",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "statStrings": {
+        "kind": "fixed",
+        "reason": "Empty default-constructed collection; loader only populates from present keys.",
+        "source": "RuleSoldier.cpp:176",
+        "member": "",
+        "cpp_type": "",
+        "initializer": "",
+        "value": []
+      },
+      "rankStrings": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleSoldier.cpp:183",
+        "member": "_rankStrings",
+        "cpp_type": "std::vector<std::string>",
+        "initializer": "",
+        "value": []
+      },
+      "rankSprite": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleSoldier.cpp:184",
+        "member": "_rankSprite",
+        "cpp_type": "int",
+        "initializer": "42",
+        "value": 42
+      },
+      "rankBattleSprite": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleSoldier.cpp:185",
+        "member": "_rankSpriteBattlescape",
+        "cpp_type": "int",
+        "initializer": "20",
+        "value": 20
+      },
+      "rankTinySprite": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleSoldier.cpp:186",
+        "member": "_rankSpriteTiny",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "skillIconSprite": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleSoldier.cpp:187",
+        "member": "_skillIconSprite",
+        "cpp_type": "int",
+        "initializer": "1",
+        "value": 1
+      },
+      "skills": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleSoldier.cpp:189",
+        "member": "_skillNames",
+        "cpp_type": "std::vector<std::string>",
+        "initializer": "",
+        "value": []
+      },
+      "voiceSetsMale": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleSoldier.cpp:190",
+        "member": "_voiceSetNamesMale",
+        "cpp_type": "std::vector<std::string>",
+        "initializer": "",
+        "value": []
+      },
+      "voiceSetsFemale": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleSoldier.cpp:191",
+        "member": "_voiceSetNamesFemale",
+        "cpp_type": "std::vector<std::string>",
+        "initializer": "",
+        "value": []
+      },
+      "voiceSets": {
+        "kind": "fixed",
+        "reason": "Default-constructed map.",
+        "source": "RuleSoldier.cpp:192",
+        "member": "_voiceSetNames",
+        "cpp_type": "std::map<std::string, std::vector<std::string> >",
+        "initializer": "",
+        "value": {}
+      },
+      "spawnedSoldier": {
+        "kind": "fixed",
+        "reason": "Empty spawned-soldier template until explicitly supplied.",
+        "source": "RuleSoldier.cpp:194",
+        "member": "_spawnedSoldier",
+        "cpp_type": "YAML::YamlString",
+        "initializer": "",
+        "value": {}
+      },
+      "group": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleSoldier.cpp:198",
+        "member": "_group",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "listOrder": {
+        "kind": "conditional",
+        "reason": "Effective source enumeration/list ordering supplied by the mod loader.",
+        "source": "RuleSoldier.cpp:199",
+        "member": "_listOrder",
+        "cpp_type": "int",
+        "initializer": "listOrder"
+      },
+      "type": {
+        "kind": "required",
+        "reason": "Definition identity supplied at construction.",
+        "source": "RuleSoldier.cpp:constructor"
+      },
+      "scripts": {
+        "source": "RuleSoldier.cpp:load/afterLoad",
+        "kind": "unresolved",
+        "reason": "Script/tag registry or script execution context; no synthesized runtime result."
+      },
+      "tags": {
+        "source": "RuleSoldier.cpp:load/afterLoad",
+        "kind": "unresolved",
+        "reason": "Script/tag registry or script execution context; no synthesized runtime result."
+      }
+    },
+    "alienRaces": {
+      "refNode": {
+        "kind": "structural",
+        "reason": "Inheritance reference, not a defaulted value.",
+        "source": "AlienRace.cpp:49",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "baseCustomDeploy": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "AlienRace.cpp:54",
+        "member": "_baseCustomDeploy",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "baseCustomMission": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "AlienRace.cpp:55",
+        "member": "_baseCustomMission",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "members": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "AlienRace.cpp:56",
+        "member": "_members",
+        "cpp_type": "std::vector<std::string>",
+        "initializer": "",
+        "value": []
+      },
+      "membersRandom": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "AlienRace.cpp:57",
+        "member": "_membersRandom",
+        "cpp_type": "std::vector< std::vector<std::string> >",
+        "initializer": "",
+        "value": []
+      },
+      "retaliationAggression": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "AlienRace.cpp:58",
+        "member": "_retaliationAggression",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "retaliationMissionWeights": {
+        "kind": "fixed",
+        "reason": "Empty default-constructed collection; loader only populates from present keys.",
+        "source": "AlienRace.cpp:60",
+        "member": "",
+        "cpp_type": "",
+        "initializer": "",
+        "value": {}
+      },
+      "listOrder": {
+        "kind": "conditional",
+        "reason": "Effective source enumeration/list ordering supplied by the mod loader.",
+        "source": "AlienRace.cpp:66",
+        "member": "_listOrder",
+        "cpp_type": "int",
+        "initializer": "listOrder"
+      },
+      "id": {
+        "kind": "required",
+        "reason": "Definition identity supplied at construction.",
+        "source": "AlienRace.cpp:constructor"
+      }
+    },
+    "research": {
+      "refNode": {
+        "kind": "structural",
+        "reason": "Inheritance reference, not a defaulted value.",
+        "source": "RuleResearch.cpp:43",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "lookup": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "RuleResearch.cpp:48",
+        "member": "_lookupName",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "cutscene": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "RuleResearch.cpp:49",
+        "member": "_cutscene",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "spawnedItem": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "RuleResearch.cpp:50",
+        "member": "_spawnedItem",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "spawnedItemCount": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleResearch.cpp:51",
+        "member": "_spawnedItemCount",
+        "cpp_type": "int",
+        "initializer": "1",
+        "value": 1
+      },
+      "spawnedItemList": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleResearch.cpp:52",
+        "member": "_spawnedItemList",
+        "cpp_type": "std::vector<std::string>",
+        "initializer": "",
+        "value": []
+      },
+      "decreaseCounter": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleResearch.cpp:53",
+        "member": "_decreaseCounter",
+        "cpp_type": "std::vector<std::string>",
+        "initializer": "",
+        "value": []
+      },
+      "increaseCounter": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleResearch.cpp:54",
+        "member": "_increaseCounter",
+        "cpp_type": "std::vector<std::string>",
+        "initializer": "",
+        "value": []
+      },
+      "spawnedEvent": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "RuleResearch.cpp:55",
+        "member": "_spawnedEvent",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "events": {
+        "kind": "fixed",
+        "reason": "Empty default-constructed collection; loader only populates from present keys.",
+        "source": "RuleResearch.cpp:56",
+        "member": "",
+        "cpp_type": "",
+        "initializer": "",
+        "value": {}
+      },
+      "cost": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleResearch.cpp:60",
+        "member": "_cost",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "points": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleResearch.cpp:61",
+        "member": "_points",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "dependencies": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleResearch.cpp:62",
+        "member": "_dependenciesName",
+        "cpp_type": "std::vector<std::string>",
+        "initializer": "",
+        "value": []
+      },
+      "unlocks": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleResearch.cpp:63",
+        "member": "_unlocksName",
+        "cpp_type": "std::vector<std::string>",
+        "initializer": "",
+        "value": []
+      },
+      "disables": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleResearch.cpp:64",
+        "member": "_disablesName",
+        "cpp_type": "std::vector<std::string>",
+        "initializer": "",
+        "value": []
+      },
+      "reenables": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleResearch.cpp:65",
+        "member": "_reenablesName",
+        "cpp_type": "std::vector<std::string>",
+        "initializer": "",
+        "value": []
+      },
+      "getOneFree": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleResearch.cpp:66",
+        "member": "_getOneFreeName",
+        "cpp_type": "std::vector<std::string>",
+        "initializer": "",
+        "value": []
+      },
+      "requires": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleResearch.cpp:67",
+        "member": "_requiresName",
+        "cpp_type": "std::vector<std::string>",
+        "initializer": "",
+        "value": []
+      },
+      "requiresBaseFunc": {
+        "kind": "fixed",
+        "reason": "Empty default-constructed collection; loader only populates from present keys.",
+        "source": "RuleResearch.cpp:68",
+        "member": "_requiresBaseFunc",
+        "cpp_type": "RuleBaseFacilityFunctions",
+        "initializer": "",
+        "value": []
+      },
+      "sequentialGetOneFree": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleResearch.cpp:69",
+        "member": "_sequentialGetOneFree",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "getOneFreeProtected": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleResearch.cpp:70",
+        "member": "_getOneFreeProtectedName",
+        "cpp_type": "std::vector<std::pair<std::string, std::vector<std::string> > >",
+        "initializer": "",
+        "value": []
+      },
+      "neededItem": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "RuleResearch.cpp:71",
+        "member": "_neededItemName",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "needItem": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleResearch.cpp:72",
+        "member": "_needItem",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "destroyItem": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleResearch.cpp:73",
+        "member": "_destroyItem",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "returnsItem": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleResearch.cpp:74",
+        "member": "_returnsItem",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "unlockFinalMission": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleResearch.cpp:75",
+        "member": "_unlockFinalMission",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "repeatable": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleResearch.cpp:76",
+        "member": "_repeatable",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "listOrder": {
+        "kind": "conditional",
+        "reason": "Effective source enumeration/list ordering supplied by the mod loader.",
+        "source": "RuleResearch.cpp:77",
+        "member": "_listOrder",
+        "cpp_type": "int",
+        "initializer": "listOrder"
+      },
+      "name": {
+        "kind": "required",
+        "reason": "Definition identity supplied at construction.",
+        "source": "RuleResearch.cpp:constructor"
+      },
+      "scripts": {
+        "source": "RuleResearch.cpp:load/afterLoad",
+        "kind": "unresolved",
+        "reason": "Script/tag registry or script execution context; no synthesized runtime result."
+      },
+      "tags": {
+        "source": "RuleResearch.cpp:load/afterLoad",
+        "kind": "unresolved",
+        "reason": "Script/tag registry or script execution context; no synthesized runtime result."
+      }
+    },
+    "manufacture": {
+      "refNode": {
+        "kind": "structural",
+        "reason": "Inheritance reference, not a defaulted value.",
+        "source": "RuleManufacture.cpp:48",
+        "member": "",
+        "cpp_type": "",
+        "initializer": ""
+      },
+      "ufopediaType": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "RuleManufacture.cpp:53",
+        "member": "_ufopediaType",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "category": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "RuleManufacture.cpp:54",
+        "member": "_category",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "requires": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleManufacture.cpp:55",
+        "member": "_requiresName",
+        "cpp_type": "std::vector<std::string>",
+        "initializer": "",
+        "value": []
+      },
+      "requiresBaseFunc": {
+        "kind": "fixed",
+        "reason": "Empty default-constructed collection; loader only populates from present keys.",
+        "source": "RuleManufacture.cpp:56",
+        "member": "_requiresBaseFunc",
+        "cpp_type": "RuleBaseFacilityFunctions",
+        "initializer": "",
+        "value": []
+      },
+      "space": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleManufacture.cpp:57",
+        "member": "_space",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "time": {
+        "kind": "required",
+        "reason": "A strictly positive manufacturing time is required by RuleManufacture::afterLoad.",
+        "source": "RuleManufacture.cpp:58",
+        "member": "_time",
+        "cpp_type": "int",
+        "initializer": "0"
+      },
+      "cost": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleManufacture.cpp:59",
+        "member": "_cost",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "points": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleManufacture.cpp:60",
+        "member": "_points",
+        "cpp_type": "int",
+        "initializer": "0",
+        "value": 0
+      },
+      "refund": {
+        "kind": "fixed",
+        "reason": "Constructor/member initializer (before conditional/afterLoad overrides).",
+        "source": "RuleManufacture.cpp:61",
+        "member": "_refund",
+        "cpp_type": "bool",
+        "initializer": "false",
+        "value": false
+      },
+      "requiredItems": {
+        "kind": "fixed",
+        "reason": "Default-constructed map.",
+        "source": "RuleManufacture.cpp:62",
+        "member": "_requiredItemsNames",
+        "cpp_type": "std::map<std::string, int>",
+        "initializer": "",
+        "value": {}
+      },
+      "producedItems": {
+        "kind": "conditional",
+        "reason": "Resolved by audited field-specific loader/afterLoad fallback; otherwise explicitly context-dependent.",
+        "source": "RuleManufacture.cpp:63",
+        "member": "_producedItemsNames",
+        "cpp_type": "std::map<std::string, int>",
+        "initializer": ""
+      },
+      "randomProducedItems": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleManufacture.cpp:64",
+        "member": "_randomProducedItemsNames",
+        "cpp_type": "std::vector<std::pair<int, std::map<std::string, int> > >",
+        "initializer": "",
+        "value": []
+      },
+      "spawnedPersonType": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "RuleManufacture.cpp:65",
+        "member": "_spawnedPersonType",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "spawnedPersonName": {
+        "kind": "fixed",
+        "reason": "Default-constructed std::string.",
+        "source": "RuleManufacture.cpp:66",
+        "member": "_spawnedPersonName",
+        "cpp_type": "std::string",
+        "initializer": "",
+        "value": ""
+      },
+      "spawnedSoldier": {
+        "kind": "fixed",
+        "reason": "Empty spawned-soldier template until explicitly supplied.",
+        "source": "RuleManufacture.cpp:67",
+        "member": "_spawnedSoldier",
+        "cpp_type": "YAML::YamlString",
+        "initializer": "",
+        "value": {}
+      },
+      "transferTimes": {
+        "kind": "fixed",
+        "reason": "Default-constructed collection.",
+        "source": "RuleManufacture.cpp:71",
+        "member": "_transferTimes",
+        "cpp_type": "std::vector<int>",
+        "initializer": "",
+        "value": []
+      },
+      "events": {
+        "kind": "fixed",
+        "reason": "Empty default-constructed collection; loader only populates from present keys.",
+        "source": "RuleManufacture.cpp:72",
+        "member": "",
+        "cpp_type": "",
+        "initializer": "",
+        "value": {}
+      },
+      "listOrder": {
+        "kind": "conditional",
+        "reason": "Effective source enumeration/list ordering supplied by the mod loader.",
+        "source": "RuleManufacture.cpp:76",
+        "member": "_listOrder",
+        "cpp_type": "int",
+        "initializer": "listOrder"
+      },
+      "name": {
+        "kind": "required",
+        "reason": "Definition identity supplied at construction.",
+        "source": "RuleManufacture.cpp:constructor"
+      },
+      "scripts": {
+        "source": "RuleManufacture.cpp:load/afterLoad",
+        "kind": "unresolved",
+        "reason": "Script/tag registry or script execution context; no synthesized runtime result."
+      },
+      "tags": {
+        "source": "RuleManufacture.cpp:load/afterLoad",
+        "kind": "unresolved",
+        "reason": "Script/tag registry or script execution context; no synthesized runtime result."
+      }
+    }
+  }
+}

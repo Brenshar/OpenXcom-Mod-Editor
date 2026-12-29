@@ -1,0 +1,39 @@
+OpenXcom Mod Editor v1.31.3 - native packaging cleanup
+===================================================
+Recognises the unused VirtualKeyboardQml library shipped on macOS/Linux as part
+of the virtual-keyboard dependency group. It no longer keeps the rest of that
+unused group in the download. Cleanup continues to preserve libraries required
+by retained components, and the archive audit rejects leftover group members.
+Dependency diagnostics identify the components that retain optional libraries.
+
+v1.31.2 packaging changes retained
+-------------------------------------
+Corrects macOS/Linux packaging cleanup: removes orphaned library aliases and
+framework metadata together with unused PDF/virtual-keyboard dependencies.
+Libraries still required by retained components, and their support files, stay
+bundled. Failed archive checks now identify the remaining components, and build
+diagnostics include the cleanup report.
+
+Downloads are offered only after native runtime checks and the final archive
+audit pass. Physical playback and clean-machine checks remain separate.
+
+v1.31.1 distribution changes retained
+-------------------------------------
+Load mod now starts in the last successfully used mods directory. On first use,
+it checks the standard OpenXcom mods locations for the current operating system.
+If no location exists, normal browsing remains available. Cancelling or failing
+a load does not replace the remembered directory. Original game-asset locations
+remain separate and optional.
+
+Downloads exclude internal project instructions, backlog documents, developer
+patch logs and the standalone formatting-debug helper. Unused PDF and virtual
+keyboard plugins are excluded with their unneeded dependencies. Required image,
+audio, interface and error-reporting components remain bundled.
+
+Dependency attribution files are included locally. Detailed performance logging
+is off by default, while errors and supported fault traces remain recorded.
+Updates remain manual and user data remains separate from the application.
+
+The macOS archive is staged fresh on every packaging run to prevent stale builds.
+Windows testing and dependency notices alone do not establish support on other
+operating systems.
